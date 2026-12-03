@@ -239,14 +239,14 @@
   .founding{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--amber-soft);border:1px solid #F1D29B;border-radius:18px;padding:18px 22px;margin-bottom:22px}
   .founding p{color:#5C3A00;font-size:16px} .founding strong{color:var(--amber)}
   .founding .left{font-weight:700;color:var(--amber);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
-  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
-  .plan-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:18px;position:relative}
+  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+  .plan-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:18px;position:relative}
   .plan-card.best{border:2px solid var(--green);box-shadow:0 30px 60px -36px rgba(14,122,90,.6)}
   .plan-card .ribbon{position:absolute;top:-13px;inset-inline-start:24px;background:var(--green);color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}
   .plan-card h3{font-size:22px}
   .plan-card .for{color:var(--muted);margin-top:2px}
   .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .price b{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .price b{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1}
   .price span{color:var(--muted);font-weight:500}
   .price s{color:var(--muted);font-size:15px}
   .was{font-size:14px;color:var(--green-dark);font-weight:600;background:var(--mint);border-radius:10px;padding:8px 12px}
@@ -305,7 +305,7 @@
   .sticky-cta{display:none}
 
   /* Responsive */
-  @media (max-width:1100px){ .tag.t2{inset-inline-end:-8px} }
+  @media (max-width:1100px){ .tag.t2{inset-inline-end:-8px} .plans{grid-template-columns:repeat(2,1fr);max-width:820px;margin-inline:auto} }
   @media (max-width:980px){
     .nav-links a.link{display:none}
     .menu-btn{display:grid}
@@ -552,9 +552,9 @@
           <label><span data-i18n="fm.email">Work email</span><input name="email" type="email" required autocomplete="email"></label>
           <label><span data-i18n="fm.wa">WhatsApp number (optional)</span><input name="whatsapp" type="tel" autocomplete="tel" placeholder="+971"></label>
           <label><span data-i18n="fm.clients">How many clients send you documents?</span>
-            <select name="clients"><option value="Under 50" data-i18n="fm.c1">Under 50</option><option value="50 to 150" data-i18n="fm.c2" selected>50 to 150</option><option value="150 to 300" data-i18n="fm.c3">150 to 300</option><option value="More than 300" data-i18n="fm.c4">More than 300</option></select></label>
+            <select name="clients"><option value="Under 50" data-i18n="fm.c1">Under 50</option><option value="50 to 100" data-i18n="fm.c2" selected>50 to 100</option><option value="100 to 150" data-i18n="fm.c5">100 to 150</option><option value="150 to 300" data-i18n="fm.c3">150 to 300</option><option value="More than 300" data-i18n="fm.c4">More than 300</option></select></label>
           <label><span data-i18n="fm.plan">Plan you're interested in</span>
-            <select name="plan" id="planSelect"><option value="Not sure yet" data-i18n="fm.p0">Not sure yet</option><option value="Starter">Starter</option><option value="Growth">Growth</option><option value="Pro">Pro</option></select></label>
+            <select name="plan" id="planSelect"><option value="Not sure yet" data-i18n="fm.p0">Not sure yet</option><option value="Starter">Starter</option><option value="Standard">Standard</option><option value="Growth">Growth</option><option value="Pro">Pro</option></select></label>
         </div>
         <label class="full"><span data-i18n="fm.msg">Anything we should know? (optional)</span><textarea name="message" rows="3"></textarea></label>
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -589,6 +589,18 @@
             <li data-i18n="ft4">English and Arabic</li>
           </ul>
           <a class="btn line" href="#pilot" data-plan="Starter" data-i18n="cta.pilot">Start your free pilot</a>
+        </div>
+        <div class="plan-card">
+          <div><h3 data-i18n="pl4.h">Standard</h3><p class="for" data-i18n="pl4.f">Up to 100 clients</p></div>
+          <div class="price"><b class="num">AED 700</b><span data-i18n="per">/ month</span></div>
+          <div class="was" data-i18n-html="pl4.fd">Founding firms: <span class="num">AED 525</span> / month</div>
+          <ul>
+            <li data-i18n="ft1">Monthly WhatsApp reminders and follow-ups</li>
+            <li data-i18n="ft2">AI check on every photo and PDF</li>
+            <li data-i18n="ft3">Live dashboard for your team</li>
+            <li data-i18n="ft4">English and Arabic</li>
+          </ul>
+          <a class="btn line" href="#pilot" data-plan="Standard" data-i18n="cta.pilot">Start your free pilot</a>
         </div>
         <div class="plan-card best">
           <span class="ribbon" data-i18n="pl2.r">Best for most firms</span>
@@ -770,12 +782,13 @@
     'fm.h': 'تفضّل أن نجهّزه معك؟', 'fm.p': 'أخبرنا قليلًا عن مكتبك، وسنرد خلال يوم عمل واحد لتحديد موعد مكالمة مدتها 15 دقيقة.',
     'self.btn': 'ابدأ الآن، الإعداد في 5 دقائق', 'self.p': 'دون مكالمة. 30 يومًا مجانًا. لديك حساب؟ <a href="https://app.raqeemhq.com/login">سجّل الدخول</a>',
     'fm.name': 'اسمك', 'fm.firm': 'اسم المكتب', 'fm.email': 'البريد الإلكتروني للعمل', 'fm.wa': 'رقم واتساب (اختياري)',
-    'fm.clients': 'كم عدد العملاء الذين يرسلون لك مستندات؟', 'fm.c1': 'أقل من 50', 'fm.c2': 'من 50 إلى 150', 'fm.c3': 'من 150 إلى 300', 'fm.c4': 'أكثر من 300',
+    'fm.clients': 'كم عدد العملاء الذين يرسلون لك مستندات؟', 'fm.c1': 'أقل من 50', 'fm.c2': 'من 50 إلى 100', 'fm.c5': 'من 100 إلى 150', 'fm.c3': 'من 150 إلى 300', 'fm.c4': 'أكثر من 300',
     'fm.plan': 'الخطة التي تهمّك', 'fm.p0': 'لم أقرر بعد', 'fm.msg': 'هل هناك ما يجب أن نعرفه؟ (اختياري)', 'fm.send': 'اطلب التجربة المجانية',
     'fm.fine': 'لا حاجة إلى بيانات دفع. تفضّل البريد الإلكتروني؟ راسلنا على <a href="mailto:raqeemhq@gmail.com">raqeemhq@gmail.com</a>.',
     'pr.h': 'خطط شهرية بسيطة', 'pr.p': 'كل خطة تشمل جميع الميزات. يكفي أن تختار حسب عدد عملائك.',
     'fd.p': '<strong>عرض المكاتب المؤسِّسة:</strong> أول 3 مكاتب تحصل على خصم 25% لمدة 12 شهرًا.', 'fd.left': '3 أماكن',
     'pl1.h': 'المبتدئة', 'pl1.f': 'حتى 50 عميلًا', 'pl1.fd': 'للمكاتب المؤسِّسة: <span class="num">AED 340</span> شهريًا',
+    'pl4.h': 'القياسية', 'pl4.f': 'حتى 100 عميل', 'pl4.fd': 'للمكاتب المؤسِّسة: <span class="num">AED 525</span> شهريًا',
     'pl2.r': 'الأنسب لمعظم المكاتب', 'pl2.h': 'النمو', 'pl2.f': 'حتى 150 عميلًا', 'pl2.fd': 'للمكاتب المؤسِّسة: <span class="num">AED 675</span> شهريًا',
     'pl3.h': 'الاحترافية', 'pl3.f': 'حتى 300 عميل', 'pl3.fd': 'للمكاتب المؤسِّسة: <span class="num">AED 1,200</span> شهريًا',
     'per': '/ شهريًا',
@@ -905,7 +918,7 @@
     const hours = c * (m + k) / 60, cost = hours * r;
     $('rHours').textContent = (LANG === 'ar' ? fmt(hours) + ' ساعة' : fmt(hours) + ' h');
     $('rCost').textContent = 'AED ' + fmt(cost);
-    const plan = c <= 50 ? ['Starter', 'المبتدئة', 450, 340] : c <= 150 ? ['Growth', 'النمو', 900, 675] : ['Pro', 'الاحترافية', 1600, 1200];
+    const plan = c <= 50 ? ['Starter', 'المبتدئة', 450, 340] : c <= 100 ? ['Standard', 'القياسية', 700, 525] : c <= 150 ? ['Growth', 'النمو', 900, 675] : ['Pro', 'الاحترافية', 1600, 1200];
     const times = cost / plan[2], timesF = cost / plan[3];
     const num = v => '<span class="num">AED ' + fmt(v) + '</span>';
     let verdict;
