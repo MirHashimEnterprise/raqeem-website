@@ -1,0 +1,81 @@
+/* Raqeem theme: beige, baby blue and navy, to match the homepage.
+   Loaded after a page's own styles, so it only re-colours and re-types them. */
+:root{
+  --sand:#EDE4D3;--sand2:#E4D8C3;--bone:#F6F0E5;--navy:#0C1A2A;--navy2:#22384F;
+  --sky:#A9CEEE;--sky2:#CFE3F5;--sky3:#E4EEF6;--skyd:#3A77B3;
+  /* the pages' own colour names, pointed at the new palette */
+  --ink:#0C1A2A;--text:#2E3640;--muted:#6F695E;--line:rgba(12,26,42,.13);
+  --green:#0C1A2A;--green-dark:#22384F;--green-bright:#3A77B3;--green-deep:#0C1A2A;--bright:#3A77B3;
+  --mint:#E4EEF6;--mint-2:#CFE3F5;--white:#F6F0E5;
+  --blue:#0C1A2A;--blue-d:#22384F;--blue-soft:#E4EEF6;--blue-2:#CFE3F5;
+  --chat-bg:#EFE7DB;--chat:#EFE7DB;--bubble-out:#D3E6F7;--out:#D3E6F7;
+}
+html body{background:var(--sand);color:var(--ink);font-family:"Geist","Readex Pro",system-ui,sans-serif}
+[dir=rtl] body{font-family:"Readex Pro",system-ui,sans-serif}
+::selection{background:var(--sky);color:var(--navy)}
+:focus-visible{outline-color:var(--skyd)!important}
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.08;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* type */
+h1,h2,h3,.brand b{font-family:"Bricolage Grotesque","Readex Pro",system-ui,sans-serif!important;font-variation-settings:"opsz" 72}
+h1{font-weight:700!important;letter-spacing:-.05em!important;line-height:.98!important}
+h2{font-weight:650!important;letter-spacing:-.045em!important;line-height:1.02!important}
+h3{font-weight:600!important;letter-spacing:-.025em!important}
+.hero h1,.hero-bg h1{font-size:clamp(42px,5.8vw,80px)!important}
+section h2{font-size:clamp(32px,4.4vw,60px)}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .brand b{font-family:"Readex Pro",system-ui,sans-serif!important;letter-spacing:0!important;line-height:1.3!important}
+
+/* header */
+header{background:rgba(237,228,211,.8)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(18px) saturate(1.4)}
+.mark{position:relative;background:var(--navy)!important;color:var(--sand)!important;font-family:"Bricolage Grotesque",sans-serif!important}
+.mark::after{content:"";position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--sky);border:2px solid var(--sand)}
+.brand .ar{color:var(--muted)!important}
+.brand small{background:var(--sky2)!important;color:var(--navy)!important}
+.mobile-menu{background:var(--bone)!important}
+
+/* buttons */
+.btn{border-radius:999px!important;transition:transform .5s cubic-bezier(.16,1,.3,1),background .3s,border-color .3s,color .3s!important}
+.btn:hover{transform:translateY(-2px)}
+.btn:not(.line):not(.ghost):not(.out){box-shadow:0 12px 30px -14px rgba(12,26,42,.55)}
+
+/* heroes: beige with a baby blue glow */
+.hero,.hero-bg{background:radial-gradient(ellipse 55% 65% at 88% 8%,rgba(169,206,238,.75),rgba(169,206,238,.2) 45%,transparent 70%),var(--sand)!important}
+.tagline,.offer{background:var(--bone)!important;border-color:var(--sky2)!important;color:var(--navy)!important}
+.offer i{background:var(--navy)!important;color:var(--sky)!important}
+
+/* cards and panels: warm bone instead of plain white */
+.menu-btn,.tag,.kpi,.crow,.sumbox,.vatlist div,.calc,.pstep,.pform,.plan-card,.founding .left,
+.feat,.broker,.step,.plan,.rule,details,form,.status{background:var(--bone)!important}
+input,select,textarea{background:#FBF8F2!important}
+.pform input:focus,.pform select:focus,.pform textarea:focus,input:focus,select:focus,textarea:focus{border-color:var(--skyd)!important;box-shadow:0 0 0 3px rgba(58,119,179,.16)!important}
+.feat,.step,.plan,.plan-card,.pstep,.kpi,.rule,.vatlist div{transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s,border-color .4s}
+.feat:hover,.step:hover,.plan:hover,.plan-card:hover,.pstep:hover,.rule:hover,.vatlist div:hover{transform:translateY(-4px);border-color:var(--skyd);box-shadow:0 30px 60px -40px rgba(12,26,42,.5)}
+.step .n,.pstep .n,.plan .tag,.plan-card .ribbon{background:var(--navy)!important;color:var(--sky)!important}
+
+/* WhatsApp phones */
+.phone{background:linear-gradient(150deg,#22384F,#0C1A2A 40%,#0C1A2A 70%,#2D4560)!important;box-shadow:0 50px 90px -40px rgba(12,26,42,.6),0 30px 60px -30px rgba(58,119,179,.45)!important}
+.chat-top,.wtop{background:#F7F3EC!important;color:#111B21!important;border-bottom:1px solid rgba(12,26,42,.07)}
+.chat-top small,.wtop small{color:#667781!important;opacity:1!important}
+.avatar,.av{background:var(--navy)!important;color:var(--sky)!important}
+.msg,.b,.pc{background:#FFFDF9}
+.pc .im{background:linear-gradient(135deg,#22384F,#3A77B3)!important}
+
+/* dark blocks */
+.closing,.calc-out{background:var(--navy)!important}
+.closing{background:radial-gradient(ellipse 60% 80% at 90% 0%,rgba(169,206,238,.28),transparent 60%),var(--navy)!important}
+.closing .btn{background:var(--sky)!important;border-color:var(--sky)!important;color:var(--navy)!important}
+.founder .mk{background:var(--navy)!important;color:var(--sky)!important}
+
+footer{border-top-color:var(--line)!important}
+@media (prefers-reduced-motion:reduce){.btn:hover,.feat:hover,.step:hover,.plan:hover,.plan-card:hover,.pstep:hover,.rule:hover{transform:none}}
+
+/* accounting video: navy frame; tint the green cover picture until the video plays */
+.video-frame{background:var(--navy)!important;border-color:var(--line)!important}
+.video-frame:not(.playing) video{filter:hue-rotate(48deg) saturate(.75) brightness(.95)}
+.video-frame .play{background:var(--sky)!important;color:var(--navy)!important}
+
+/* near-white panels from the pages' own styles */
+section.alt{background:var(--sky3)!important}
+.dash{background:var(--sand2)!important}
+.f,.sgrid div{background:#FBF8F2!important}
