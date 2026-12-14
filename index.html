@@ -596,6 +596,22 @@ footer{background:var(--ink);color:var(--sand);padding:0 0 30px;overflow:hidden}
 </section>
 
 
+<!-- ============ VIDEO ============ -->
+<section class="sec" id="video" aria-labelledby="vid-h" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <span class="eyebrow rv" data-i18n="v.e">45-second video</span>
+        <h2 class="h-l rh" id="vid-h" data-i18n="v.h">See it <em>in 45 seconds.</em></h2>
+      </div>
+      <p class="lede rv d1" data-i18n="v.p">Why brokers lose deals at night, and how Raqeem wins them back.</p>
+    </div>
+    <video class="rv" controls playsinline preload="metadata" poster="/raqeem-promo-poster.jpg" style="display:block;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:16/9;border-radius:22px;box-shadow:0 30px 70px -30px rgba(12,26,42,.45);background:#0b0f14">
+      <source src="/raqeem-promo.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
 <!-- ============ DEMO ============ -->
 <section class="sec demo" id="demo" aria-labelledby="demo-h">
   <div class="wrap">
@@ -865,6 +881,7 @@ const AR = {
   "sub":"رقيم يضع مساعدًا بالذكاء الاصطناعي على رقم واتساب الخاص بك. يردّ خلال ثوانٍ بالعربية والإنجليزية، ويحجز المعاينات، ويجمع المستندات، ولا يأخذ ليلة إجازة أبدًا.",
   "cta1":"ابدأ تجربتك المجانية","cta2":"شاهده يعمل","st.h":"رسائل واردة · مباشر",
   "p1":"منصة واتساب الرسمية من Meta","p2":"احتفظ برقمك","p3":"تجربة مجانية لمدة شهر","scroll":"مرّر",
+  "v.e":"فيديو ٤٥ ثانية","v.h":"شاهده <em>في ٤٥ ثانية.</em>","v.p":"لماذا يخسر الوسطاء صفقاتهم ليلًا، وكيف يستعيدها رقيم.",
   "d.e":"محاكاة مباشرة · ليست فيديو","d.h":"شاهده <em>يعمل.</em>",
   "d.p":"محادثة حقيقية تجري أمامك الآن. اضغط على إجابة في الهاتف لتوجيهها، أو اتركها تعمل وحدها.",
   "t.re":"العقارات","t.acc":"المحاسبة","wa.in":"اكتب رسالة",
@@ -1310,5 +1327,6 @@ const placeTabs = () => movePill($("#tabs"), $(`#tabs [data-demo="${cur}"]`));
 addEventListener("resize", placeTabs); if (document.fonts) document.fonts.ready.then(placeTabs);
 })();
 </script>
+<script src="/raqeem-video.js" defer></script>
 </body>
 </html>
