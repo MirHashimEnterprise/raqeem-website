@@ -91,6 +91,13 @@
   .plan ul{list-style:none;display:grid;gap:7px;margin-bottom:20px;font-size:15px;color:var(--text)}
   .plan li::before{content:"✓ ";color:var(--blue);font-weight:800}
   .plan .btn{margin-top:auto}
+  .billing{display:flex;justify-content:center;margin:0 auto 22px}
+  .billing .sw{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+  .billing button{font:inherit;font-size:15px;font-weight:700;border:0;background:none;color:var(--muted);padding:9px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+  .billing button[aria-pressed="true"]{background:var(--blue);color:#fff}
+  .billing .save{font-size:12.5px;font-weight:700;margin-left:6px;opacity:.85}
+  .price .yr{display:none} .yearly .price .mo{display:none} .yearly .price .yr{display:inline}
+  .yearly .setup .mo{display:none} .setup .yr{display:none} .yearly .setup .yr{display:inline}
   .founding{max-width:820px;margin:22px auto 0;background:var(--blue-soft);border:1px solid var(--blue-2);border-radius:16px;padding:14px 18px;text-align:center;font-size:15.5px}
   .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:900px;margin:0 auto}
   .rule{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
@@ -216,19 +223,20 @@
 
   <section id="pricing" class="block alt" aria-labelledby="price-title">
     <div class="wrap">
-      <div class="head"><h2 id="price-title">Simple monthly pricing</h2><p>One flat price for your whole team, not per agent. One extra deal pays for a year of Raqeem. Cancel any time.</p></div>
-      <div class="plans">
-        <div class="plan"><h3>Team</h3><p class="for">Up to 15 agents</p><div class="price">AED 3,000<small> / month</small></div><p class="setup">Setup AED 5,000, done for you in 48 hours. Free with a yearly plan.</p>
+      <div class="head"><h2 id="price-title">Simple pricing</h2><p>One flat price for your whole team, not per agent. One extra deal pays for a year of Raqeem. Cancel monthly plans any time.</p></div>
+      <div class="billing"><div class="sw" role="group" aria-label="Billing"><button type="button" data-bill="mo" aria-pressed="true">Monthly</button><button type="button" data-bill="yr" aria-pressed="false">Yearly<span class="save">2 months free</span></button></div></div>
+      <div class="plans" id="plans">
+        <div class="plan"><h3>Team</h3><p class="for">Up to 15 agents</p><div class="price"><span class="mo">AED 3,000<small> / month</small></span><span class="yr">AED 30,000<small> / year</small></span></div><p class="setup"><span class="mo">Setup AED 5,000, done for you in 48 hours.</span><span class="yr">Works out to AED 2,500 a month. Setup free.</span></p>
           <ul><li>Up to 500 leads a month</li><li>Replies in seconds, day and night</li><li>Books viewings from your real listings</li><li>Each hot lead sent to one agent</li></ul>
           <a class="btn line" href="#start" data-plan="Team">Choose Team</a></div>
-        <div class="plan pop"><span class="tag">Most popular</span><h3>Growth</h3><p class="for">16 to 50 agents</p><div class="price">AED 6,000<small> / month</small></div><p class="setup">Setup AED 5,000, done for you in 48 hours. Free with a yearly plan.</p>
+        <div class="plan pop"><span class="tag">Most popular</span><h3>Growth</h3><p class="for">15 to 50 agents</p><div class="price"><span class="mo">AED 4,500<small> / month</small></span><span class="yr">AED 45,000<small> / year</small></span></div><p class="setup"><span class="mo">Setup AED 5,000, done for you in 48 hours.</span><span class="yr">Works out to AED 3,750 a month. Setup free.</span></p>
           <ul><li>Everything in Team</li><li>Up to 1,500 leads a month</li><li>Leads shared across your teams</li><li>Weekly lead report</li></ul>
           <a class="btn" href="#start" data-plan="Growth">Choose Growth</a></div>
-        <div class="plan"><h3>Scale</h3><p class="for">51 to 150 agents</p><div class="price">AED 11,000<small> / month</small></div><p class="setup">Setup AED 5,000, done for you in 48 hours. Free with a yearly plan.</p>
+        <div class="plan"><h3>Scale</h3><p class="for">50 to 150 agents</p><div class="price"><span class="mo">AED 7,500<small> / month</small></span><span class="yr">AED 75,000<small> / year</small></span></div><p class="setup"><span class="mo">Setup AED 5,000, done for you in 48 hours.</span><span class="yr">Works out to AED 6,250 a month. Setup free.</span></p>
           <ul><li>Everything in Growth</li><li>Up to 4,000 leads a month</li><li>Several teams and branches</li><li>Priority support</li></ul>
           <a class="btn line" href="#start" data-plan="Scale">Choose Scale</a></div>
       </div>
-      <p class="fine" style="text-align:center;margin-top:14px">More than 150 agents? Enterprise from AED 15,000 a month. <a href="#start" data-plan="Enterprise">Talk to us</a>. Yearly plan: pay for 10 months, get 12.</p>
+      <p class="fine" style="text-align:center;margin-top:14px">More than 150 agents? We'll make you a custom plan. <a href="#start" data-plan="Enterprise">Talk to us</a>.</p>
       <div class="founding"><b>Start with a free 14-day pilot:</b> live on one team in 48 hours. If it books at least 3 viewings, you pick a plan. If not, you owe nothing. The first 3 brokerages also get free setup.</div>
       <p class="fine" style="text-align:center;margin-top:10px">WhatsApp message fees from Meta are included, within your plan's leads.</p>
     </div>
@@ -311,6 +319,13 @@ form.addEventListener("submit", async (e) => {
   } catch (err) { msg.style.color = "#B42318"; msg.textContent = "Something went wrong. Please email raqeemhq@gmail.com instead."; }
   btn.disabled = false; btn.textContent = "Request setup call";
 });
+</script>
+<script>
+document.querySelectorAll("[data-bill]").forEach(b => b.addEventListener("click", () => {
+  const yr = b.dataset.bill === "yr";
+  document.getElementById("plans").classList.toggle("yearly", yr);
+  document.querySelectorAll("[data-bill]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+}));
 </script>
 <script src="/raqeem-video.js" defer></script>
 </body>
